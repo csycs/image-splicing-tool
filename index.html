@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片拼接工具</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/controls.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>图片拼接工具</h1>
+        <p class="subtitle">拖拽图片到下方区域开始拼接</p>
+    </header>
+
+    <main class="main-container">
+        <!-- 左侧控制面板 -->
+        <aside class="control-panel">
+            <div class="control-section">
+                <h3>拼接模式</h3>
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="horizontal" checked>
+                        <span>横向拼接</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="vertical">
+                        <span>纵向拼接</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="grid">
+                        <span>网格拼接</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="free">
+                        <span>自由拼贴</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="control-section" id="gridSettings" style="display: none;">
+                <h3>网格设置</h3>
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label for="gridRows">行数</label>
+                        <input type="number" id="gridRows" min="1" max="10" value="2">
+                    </div>
+                    <div class="input-group">
+                        <label for="gridCols">列数</label>
+                        <input type="number" id="gridCols" min="1" max="10" value="2">
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>间距设置</h3>
+                <div class="gap-control">
+                    <input type="range" id="gapSlider" min="0" max="100" value="10">
+                    <span id="gapValue">10px</span>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>背景颜色</h3>
+                <div class="color-picker">
+                    <input type="color" id="bgColor" value="#ffffff">
+                    <span id="colorValue">#ffffff</span>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>图片操作</h3>
+                <div class="action-buttons">
+                    <button id="deleteBtn" class="btn btn-secondary" disabled>删除选中</button>
+                    <button id="clearBtn" class="btn btn-danger">清空全部</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>导出设置</h3>
+                <div class="export-settings">
+                    <div class="input-group">
+                        <label for="exportFormat">格式</label>
+                        <select id="exportFormat">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="qualityGroup" style="display: none;">
+                        <label for="exportQuality">质量</label>
+                        <input type="range" id="exportQuality" min="0.1" max="1" step="0.1" value="1">
+                        <span id="qualityValue">100%</span>
+                    </div>
+                </div>
+                <button id="exportBtn" class="btn btn-primary">导出图片</button>
+            </div>
+        </aside>
+
+        <!-- 中央 Canvas 工作区 -->
+        <div class="canvas-wrapper">
+            <div class="canvas-container" id="dropZone">
+                <canvas id="canvas"></canvas>
+                <div class="drop-overlay" id="dropOverlay">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>拖拽图片到这里</p>
+                </div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+        </div>
+    </main>
+
+    <!-- 底部图片缩略图列表 -->
+    <div class="image-strip">
+        <div class="strip-content" id="imageStrip">
+            <div class="upload-trigger" id="uploadTrigger">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>添加图片</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+        <span id="statusText">就绪</span>
+    </div>
+
+    <script src="js/canvasManager.js"></script>
+    <script src="js/imageHandler.js"></script>
+    <script src="js/spliceModes.js"></script>
+    <script src="js/controlPanel.js"></script>
+    <script src="js/exportHandler.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
